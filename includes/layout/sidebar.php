@@ -29,18 +29,22 @@ $inisial = strtoupper(substr(trim($userSidebar['nama'] ?? '') ?: 'S', 0, 1));
 ?>
 <aside class="offcanvas-lg offcanvas-start app-sidebar" tabindex="-1" id="appSidebar" aria-labelledby="appSidebarLabel">
     <div class="offcanvas-header">
-        <a href="<?= e(base_url()) ?>" class="d-flex align-items-center gap-2 text-decoration-none" id="appSidebarLabel">
-            <img src="<?= e(base_url('assets/logo-stuvia.png')) ?>" alt="" width="40" height="40" class="rounded-3">
+        <a href="<?= e(base_url()) ?>" class="sidebar-brand" id="appSidebarLabel">
+            <img src="<?= e(base_url('assets/logo-stuvia.png')) ?>" alt="" width="36" height="36">
             <span class="sidebar-brand-text">STUVIA</span>
         </a>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
                 data-bs-target="#appSidebar" aria-label="Tutup menu"></button>
     </div>
 
     <div class="offcanvas-body">
         <div class="sidebar-inner">
-            <a href="<?= e(base_url()) ?>" class="sidebar-logo d-none d-lg-block">
-                <img src="<?= e(base_url('assets/logo-stuvia.png')) ?>" alt="STUVIA - Study. Visualize. Improve. Achieve.">
+            <a href="<?= e(base_url()) ?>" class="sidebar-brand d-none d-lg-flex">
+                <img src="<?= e(base_url('assets/logo-stuvia.png')) ?>" alt="" width="36" height="36">
+                <span class="sidebar-brand-text">
+                    STUVIA
+                    <span class="sidebar-brand-tagline">Study. Visualize. Improve. Achieve.</span>
+                </span>
             </a>
 
             <nav class="sidebar-nav" aria-label="Menu utama">
@@ -83,9 +87,6 @@ $inisial = strtoupper(substr(trim($userSidebar['nama'] ?? '') ?: 'S', 0, 1));
                     </form>
                 </div>
 
-                <p class="sidebar-credit">
-                    by Deandra Azzahra Fadani, Faradina Bunga Ramadhany &amp; Wikky Fawwaz Al Maki
-                </p>
             </div>
         </div>
     </div>

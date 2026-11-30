@@ -71,7 +71,7 @@ require __DIR__ . '/includes/layout/header.php';
 <div class="page-header">
     <div>
         <p class="text-secondary mb-1 small fw-semibold"><?= e(tgl_indo($hariIni, true)) ?></p>
-        <h1 class="page-title"><?= e($sapaan) ?>, <?= e($namaDepan) ?> 👋</h1>
+        <h1 class="page-title"><?= e($sapaan) ?>, <?= e($namaDepan) ?></h1>
         <p class="page-subtitle">Siap mengatur kegiatan belajarmu hari ini?</p>
     </div>
     <div class="d-flex gap-2">

@@ -17,10 +17,20 @@ $ikonFlash = [
     'info'    => 'bi-info-circle-fill',
 ];
 ?>
+<!-- Footer: nama pembuat -->
+<?php ob_start(); ?>
+<footer class="app-footer">
+    © <?= date('Y') ?> <strong>STUVIA</strong> · Dibuat oleh
+    Deandra Azzahra Fadani, Faradina Bunga Ramadhany &amp; Wikky Fawwaz Al Maki
+</footer>
+<?php $footerHtml = ob_get_clean(); ?>
+
 <?php if (($layout ?? 'app') === 'app'): ?>
         </div>
+        <?= $footerHtml ?>
     </main>
 <?php else: ?>
+        <?= $footerHtml ?>
     </main>
 <?php endif; ?>
 

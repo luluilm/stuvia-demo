@@ -17,7 +17,8 @@ $layout = $layout ?? 'app';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" content="STUVIA - Study. Visualize. Improve. Achieve. Planner belajar untuk mahasiswa.">
-    <meta name="theme-color" content="#70423D">
+    <meta name="theme-color" content="#FAF8F5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#171110" media="(prefers-color-scheme: dark)">
     <title><?= e($pageTitle) ?> · STUVIA</title>
 
     <!-- Terapkan tema (terang/gelap) sebelum halaman tampil agar tidak berkedip -->
