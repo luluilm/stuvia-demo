@@ -8,6 +8,8 @@ Bootstrap 5.3 (CSS **dan** JavaScript) · Bootstrap Icons · Chart.js
 
 Dibuat oleh Deandra Azzahra Fadani, Faradina Bunga Ramadhany & Wikky Fawwaz Al Maki.
 
+📘 **Mau memahami isi kodenya?** Baca [PANDUAN-KODE.md](PANDUAN-KODE.md): alur halaman, penjelasan 5 fitur utama, keamanan, Bootstrap, dan latihan pertanyaan dosen.
+
 ---
 
 ## Yang baru di versi Bootstrap (v2)
