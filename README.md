@@ -69,11 +69,12 @@ stuvia-bootstrap/
 
 ## Upload ke InfinityFree (hosting yang sekarang)
 
-1. **Backup dulu**: phpMyAdmin InfinityFree → database → **Export** → Go.
-2. Tab **SQL** → tempel isi `database/migrate_v2.sql` → Go.
-   (Deadline lama otomatis diberi jam 23:59, data tidak hilang.)
-3. Pastikan `includes/config.php` berisi data database InfinityFree.
-4. Upload semua file ke folder `htdocs/` lewat **File Manager** atau FTP (FileZilla).
+Ikuti **[PANDUAN-UPLOAD.md](PANDUAN-UPLOAD.md)** (langkah demi langkah, lengkap dengan cara mengatasi error).
+
+Ringkasnya:
+1. **Backup** database (Export) dan file lama.
+2. Jalankan `database/migrate_v2.sql` di phpMyAdmin.
+3. Upload file ke `htdocs/` lewat FileZilla atau File Manager, termasuk `includes/config.php`.
    File materi lama di `uploads/materials/` jangan dihapus.
 
 > ⚠️ Password database lama sempat ikut di file zip. Sebaiknya ganti password database
@@ -92,19 +93,8 @@ Jadi pembagiannya:
 Supaya aman:
 - `includes/config.php` sudah masuk `.gitignore` → password database tidak ikut ter-upload.
 - Kalau repository-nya **publik**, jangan pernah commit file berisi password.
-
-### Deploy otomatis (opsional)
-
-File `.github/workflows/deploy.yml` meng-upload kode ke InfinityFree setiap `git push` ke `main`.
-Isi 3 secret di **GitHub → Settings → Secrets and variables → Actions**:
-
-| Secret | Contoh |
-|---|---|
-| `FTP_SERVER` | `ftpupload.net` |
-| `FTP_USERNAME` | `if0_xxxxxxxx` |
-| `FTP_PASSWORD` | password akun hosting |
-
-`config.php` tetap di-upload manual sekali saja (tidak ada di GitHub).
+- Perubahan kode di GitHub **tidak otomatis** masuk ke website. Setelah `git push`,
+  upload file yang berubah ke InfinityFree (lihat bagian "Update berikutnya" di panduan upload).
 
 ---
 
