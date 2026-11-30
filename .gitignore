@@ -1,0 +1,13 @@
+# Konfigurasi berisi password database → JANGAN di-upload ke GitHub
+includes/config.php
+
+# File materi yang diunggah pengguna
+uploads/materials/*
+!uploads/materials/.htaccess
+
+# Sistem / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

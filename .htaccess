@@ -1,0 +1,28 @@
+# =============================================================
+# STUVIA - Pengaturan Apache (InfinityFree / XAMPP)
+# =============================================================
+
+# Jangan tampilkan daftar isi folder
+Options -Indexes
+
+# Halaman utama
+DirectoryIndex index.php
+
+# Blokir file sensitif (konfigurasi, SQL, git, markdown, dsb.)
+<FilesMatch "(^\.|\.(sql|md|log|ini|sh|yml|yaml|example\.php)$|^composer\.(json|lock)$)">
+    Require all denied
+</FilesMatch>
+
+# Batas upload (sebagian hosting gratis mengabaikan ini)
+<IfModule mod_php.c>
+    php_value upload_max_filesize 8M
+    php_value post_max_size 10M
+</IfModule>
+
+# Cache file statis agar website lebih cepat
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType image/png "access plus 30 days"
+</IfModule>

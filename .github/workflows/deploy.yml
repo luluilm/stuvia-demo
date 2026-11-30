@@ -1,0 +1,50 @@
+# =============================================================
+# Deploy otomatis ke InfinityFree setiap ada push ke branch "main"
+# -------------------------------------------------------------
+# Siapkan 3 "secret" di GitHub:
+#   Repo → Settings → Secrets and variables → Actions → New repository secret
+#     FTP_SERVER    contoh: ftpupload.net
+#     FTP_USERNAME  contoh: if0_12345678
+#     FTP_PASSWORD  password FTP / akun hosting (BUKAN password database)
+#
+# Catatan:
+# - includes/config.php TIDAK ada di GitHub, jadi upload sekali secara
+#   manual lewat File Manager InfinityFree. Workflow ini tidak akan
+#   menghapus/menimpanya.
+# - Kalau belum mau deploy otomatis, hapus saja file ini.
+# =============================================================
+name: Deploy ke InfinityFree
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v4
+
+      - name: Cek error sintaks PHP
+        run: find . -name "*.php" -not -path "./.git/*" -print0 | xargs -0 -n1 php -l
+
+      - name: Upload lewat FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: htdocs/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            database/**
+            README.md
+            includes/config.local.php
+            uploads/materials/*.pdf
+            uploads/materials/*.jpg
+            uploads/materials/*.png
+            uploads/materials/*.webp
